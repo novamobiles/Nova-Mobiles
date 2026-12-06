@@ -3,7 +3,7 @@ window.SHOP_CONFIG = {
   tagline: "iPhones, Samsung & Pixel — Singapore Plaza, Rawalpindi",
   phone: "+92 314 5666666",
   whatsapp: "+92 314 5666666",
-  email: "Abdullah.kamboh.1721@gmail.com",
+  email: "novamobiles10@gmail.com",
   address: "Shop #, Singapore Plaza, Saddar, Rawalpindi",
   city: "Rawalpindi",
   hours: "11:00 AM – 10:00 PM  ·  Monday closed",
