@@ -8,6 +8,6 @@ window.SHOP_CONFIG = {
   city: "Rawalpindi",
   hours: "11:00 AM – 10:00 PM  ·  Monday closed",
   mapQuery: "Singapore Plaza Saddar Rawalpindi",
-  supabaseUrl: "https://tpnmtrlbzpwrnordkcnu.supabase.co",
-  supabaseAnonKey: "sb_publishable_8ZUeG-AdY93fAkoclgAfnw_WQBuq47f"
+  supabaseUrl: "https://swkcaugdfzhvuxykfypr.supabase.co",
+  supabaseAnonKey: "sb_publishable_qlVIzbRBP6Fa2DnCSt7Ilw__NLwCIZI"
 };
