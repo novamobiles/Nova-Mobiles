@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Phones  Nova Mobiles</title>
+<link rel="stylesheet" href="/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="site-header"></div>
+<section style="padding-top:40px"><div class="container">
+  <h1 class="reveal" style="margin-bottom:20px">All phones in the shop</h1>
+  <div class="search-bar reveal"><input type="text" id="searchInput" placeholder="Search by name..."><button class="btn btn-primary" id="searchBtn">Search</button></div>
+  <button class="btn btn-ghost mobile-filter-btn" id="mobileFilterBtn">Show Filters</button>
+  <div class="shop-layout">
+    <aside class="filters reveal" id="filterSidebar">
+      <h3>Brand</h3><div class="filter-group" id="brandFilter"><label><input type="checkbox" value="Apple"> Apple</label><label><input type="checkbox" value="Samsung"> Samsung</label><label><input type="checkbox" value="Google"> Google</label></div>
+      <h3>PTA Status</h3><div class="filter-group" id="ptaFilter"><label><input type="checkbox" value="PTA Approved"> PTA Approved</label><label><input type="checkbox" value="Non-PTA"> Non-PTA</label><label><input type="checkbox" value="JV"> JV</label><label><input type="checkbox" value="Factory Unlock"> Factory Unlock</label></div>
+      <h3>Max price</h3><div class="filter-group"><input type="range" id="priceFilter" min="30000" max="2000000" step="10000" value="2000000"><div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:6px"><span>Rs 30k</span><span id="priceLabel">Rs 20 Lakh</span></div></div>
+      <button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center" id="clearFilters">Clear all filters</button>
+    </aside>
+    <div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:16px"><span id="resultCount">Loading…</span><select id="sortSelect"><option value="featured">Featured first</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></div>
+      <div class="product-grid" id="shopGrid"></div>
+    </div>
+  </div>
+</div></section>
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script><script src="/js/supabase-client.js"></script><script src="/js/layout.js"></script><script src="/js/animations.js"></script><script src="/js/shop.js"></script>
+</body>
+</html>
