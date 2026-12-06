@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sell Your Phone  Nova Mobiles</title>
+<link rel="stylesheet" href="/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="site-header"></div>
+<section style="padding: 60px 0;"><div class="container" style="max-width: 700px;">
+  <h1 class="reveal">Sell your phone to us</h1>
+  <form class="form-card reveal" id="sellForm">
+    <div class="form-row"><div class="field"><label>Name *</label><input type="text" name="customer_name" required></div><div class="field"><label>WhatsApp *</label><input type="tel" name="whatsapp" required></div></div>
+    <div class="form-row"><div class="field"><label>City *</label><input type="text" name="city" required></div><div class="field"><label>Phone Model *</label><input type="text" name="phone_model" required></div></div>
+    <div class="form-row"><div class="field"><label>PTA</label><select name="pta_status"><option>PTA Approved</option><option>Non-PTA</option><option>JV</option></select></div><div class="field"><label>Condition</label><select name="condition"><option>Mint</option><option>Good</option><option>Fair</option></select></div></div>
+    <div class="field"><label>Expected Price</label><input type="text" name="expected_price"></div>
+    <div class="field"><label>Details (Battery, box, faults)</label><textarea name="message" rows="3"></textarea></div>
+    <button type="submit" class="btn btn-primary" id="sellSubmitBtn" style="width:100%;">Submit for Quote →</button>
+    <div class="form-success" id="sellSuccess" style="display:none; margin-top:15px;"></div><div class="form-error" id="sellError" style="display:none; margin-top:15px;"></div>
+  </form>
+</div></section>
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script><script src="/js/supabase-client.js"></script><script src="/js/layout.js"></script><script src="/js/animations.js"></script>
+<script>
+  document.getElementById('sellForm').addEventListener('submit', async (e) => {
+    e.preventDefault(); const btn = document.getElementById('sellSubmitBtn'); const success = document.getElementById('sellSuccess'); const error = document.getElementById('sellError');
+    btn.disabled = true; btn.textContent = 'Submitting...'; success.style.display = 'none'; error.style.display = 'none';
+    const payload = Object.fromEntries(new FormData(e.target).entries());
+    const { error: dbErr } = await supabase.from('sell_requests').insert([payload]);
+    if(dbErr) { error.textContent = 'Error: ' + dbErr.message; error.style.display = 'block'; btn.disabled = false; btn.textContent = 'Submit →'; } else { success.textContent = 'Submitted! We will call you soon.'; success.style.display = 'block'; e.target.reset(); btn.textContent = 'Submitted ✓'; }
+  });
+</script>
+</body>
+</html>
